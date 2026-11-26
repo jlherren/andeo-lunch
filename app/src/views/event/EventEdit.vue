@@ -253,7 +253,7 @@
                 }
                 this.name = suggestion.name;
                 this.points = suggestion.costs.points;
-                this.vegetarianFactor = suggestion.factors.vegetarian.money;
+                this.vegetarianFactor = suggestion.factors.vegetarian.money * 100;
                 this.comment = suggestion.comment ?? '';
             },
 
