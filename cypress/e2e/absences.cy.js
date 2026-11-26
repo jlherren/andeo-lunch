@@ -11,19 +11,21 @@ function isoDate(date) {
     return `${year}-${month}-${day}`;
 }
 
+
 /**
  * Navigate after waiting for the previous month's table to leave.
  */
 function goToNextMonth() {
-    cy.get('.v-date-picker-header__value button')
+    // Many of these need .v-dialog--active, to query the active dialog, since closed dialog might still exist in the DOM.
+    cy.get('.v-dialog--active .v-date-picker-header__value')
         .invoke('text')
         .then(oldMonth => {
-            cy.get('.v-btn:visible[aria-label="Next month"]')
+            cy.get('.v-dialog--active .v-btn:visible[aria-label="Next month"]')
                 .click();
-            cy.get('.v-date-picker-header__value button')
+            cy.get('.v-dialog--active .v-date-picker-header__value button')
                 .should('not.have.text', oldMonth);
         });
-    cy.get('.v-date-picker-table:visible table')
+    cy.get('.v-dialog--active .v-date-picker-table:visible table')
         .should('have.length', 1);
 }
 
